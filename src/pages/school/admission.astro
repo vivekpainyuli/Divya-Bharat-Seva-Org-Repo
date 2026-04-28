@@ -1,0 +1,35 @@
+---
+import EnquiryForm from "@/components/forms/EnquiryForm.astro";
+import ContactInfoBlock from "@/components/sections/ContactInfoBlock.astro";
+import CTASection from "@/components/sections/CTASection.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import SectionIntro from "@/components/ui/SectionIntro.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { mediaAssets } from "@/lib/assets";
+import { pageCtas } from "@/lib/content";
+import { schoolClassOptions } from "@/lib/forms";
+---
+
+<MainLayout title="School Admission" description="School admission enquiry for Adarsh Junior High School.">
+  <PageHero
+    eyebrow="Admission"
+    title="School admission enquiry"
+    description="Share the class or school-related requirement and continue through WhatsApp, phone, or email."
+    image={mediaAssets.schoolAward}
+  />
+
+  <section class="section-shell section-padding">
+    <SectionIntro eyebrow="Contact options" title="Speak with the school team" description="Use any public contact route that is easiest for the parent or guardian." />
+    <div class="mt-10">
+      <ContactInfoBlock />
+    </div>
+  </section>
+
+  <section class="section-band">
+    <div class="section-shell section-padding">
+      <EnquiryForm context="School admission enquiry" options={schoolClassOptions} />
+    </div>
+  </section>
+
+  <CTASection title={pageCtas.school.title} description={pageCtas.school.description} />
+</MainLayout>

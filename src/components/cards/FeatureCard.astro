@@ -1,0 +1,50 @@
+---
+type Props = {
+  title: string;
+  description: string;
+  href?: string;
+  eyebrow?: string;
+  image?: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+  reveal?: "fade-up" | "slide-left" | "slide-right" | "scale-in";
+};
+
+const { title, description, href, eyebrow, image, reveal = "fade-up" } = Astro.props;
+---
+
+{
+  href ? (
+    <a class="block h-full" href={href} aria-label={`Explore ${title}`}>
+      <article class="card-surface h-full overflow-hidden" data-reveal={reveal}>
+        {image && (
+          <div class="media-frame  rounded-none">
+            <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
+          </div>
+        )}
+        <div class="p-6">
+          {eyebrow && <p class="text-xs font-black uppercase tracking-[0.16em] text-accent">{eyebrow}</p>}
+          <h3 class="mt-2 text-xl font-black text-text-primary">{title}</h3>
+          <p class="mt-3 text-sm leading-7 text-text-secondary">{description}</p>
+          <span class="mt-5 inline-flex text-sm font-black text-accent">Explore &rarr;</span>
+        </div>
+      </article>
+    </a>
+  ) : (
+    <article class="card-surface h-full overflow-hidden" data-reveal={reveal}>
+      {image && (
+        <div class="media-frame  rounded-none">
+          <img src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
+        </div>
+      )}
+      <div class="p-6">
+        {eyebrow && <p class="text-xs font-black uppercase tracking-[0.16em] text-accent">{eyebrow}</p>}
+        <h3 class="mt-2 text-xl font-black text-text-primary">{title}</h3>
+        <p class="mt-3 text-sm leading-7 text-text-secondary">{description}</p>
+      </div>
+    </article>
+  )
+}

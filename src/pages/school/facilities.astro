@@ -1,0 +1,31 @@
+---
+import FacilityCard from "@/components/cards/FacilityCard.astro";
+import CTASection from "@/components/sections/CTASection.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import SectionIntro from "@/components/ui/SectionIntro.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { mediaAssets } from "@/lib/assets";
+import { pageCtas, schoolFacilities } from "@/lib/content";
+---
+
+<MainLayout title="School Facilities" description="School facilities and student support areas.">
+  <PageHero
+    eyebrow="Facilities"
+    title="Facilities and activity spaces"
+    description="A supportive school environment for classroom learning, cultural activities, student recognition, and parent connection."
+    image={mediaAssets.schoolWelcome}
+  />
+
+  <section class="section-shell section-padding">
+    <SectionIntro
+      eyebrow="Facilities"
+      title="Supportive spaces for learning and growth"
+      description="Facility cards are built with fixed image ratios and lazy-loaded images to prevent layout shift."
+    />
+    <div class="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4" data-stagger>
+      {schoolFacilities.map((facility) => <FacilityCard title={facility.title} description={facility.description} image={facility.image} />)}
+    </div>
+  </section>
+
+  <CTASection title={pageCtas.school.title} description={pageCtas.school.description} />
+</MainLayout>

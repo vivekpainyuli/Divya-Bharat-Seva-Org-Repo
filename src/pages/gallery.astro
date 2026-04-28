@@ -1,0 +1,23 @@
+---
+import GalleryGrid from "@/components/gallery/GalleryGrid.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import SectionIntro from "@/components/ui/SectionIntro.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { mediaAssets, schoolGallery } from "@/lib/assets";
+---
+
+<MainLayout title="School Gallery" description="School gallery images and result-day moments.">
+  <PageHero
+    eyebrow="School Gallery"
+    title="Adarsh Junior High School gallery"
+    description="The global gallery route now surfaces only the school gallery, keeping Trust and Distance Learning photos inside their own content pages."
+    image={mediaAssets.kidsDance}
+  />
+
+  <section class="section-shell section-padding">
+    <SectionIntro eyebrow="School media" title="Events, recognition, and student moments" description="Use the dedicated School navigation for the complete gallery experience." />
+    <div class="mt-10">
+      <GalleryGrid items={schoolGallery} filters={[{ label: "All", value: "all" }, { label: "School", value: "school" }, { label: "Events", value: "events" }, { label: "Recognition", value: "recognition" }]} />
+    </div>
+  </section>
+</MainLayout>

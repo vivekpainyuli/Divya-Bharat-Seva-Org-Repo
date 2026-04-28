@@ -1,0 +1,42 @@
+---
+import { logoAssets } from "@/lib/assets";
+import { siteConfig } from "@/lib/site";
+---
+
+<div class="intro-overlay" data-intro-overlay aria-hidden="true">
+  <img
+    class="intro-overlay__logo"
+    src={logoAssets.social}
+    alt=""
+    width="240"
+    height="240"
+    decoding="async"
+  />
+  <p class="intro-overlay__tagline">{siteConfig.tagline}</p>
+</div>
+
+<script is:inline>
+  (() => {
+    const overlay = document.querySelector("[data-intro-overlay]");
+    if (!overlay) return;
+
+    const key = "divya-bharat-seva-intro-played";
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const holdMs = reducedMotion ? 450 : 2000;
+    const fadeMs = reducedMotion ? 180 : 500;
+
+    try {
+      if (window.sessionStorage?.getItem(key) === "true") {
+        overlay.remove();
+        return;
+      }
+      window.sessionStorage?.setItem(key, "true");
+    } catch {
+      // If sessionStorage is unavailable, the overlay still fades once and never blocks the page.
+    }
+
+    requestAnimationFrame(() => overlay.classList.add("is-active"));
+    window.setTimeout(() => overlay.classList.add("is-exiting"), holdMs);
+    window.setTimeout(() => overlay.remove(), holdMs + fadeMs + 80);
+  })();
+</script>

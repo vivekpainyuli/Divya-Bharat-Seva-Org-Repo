@@ -1,0 +1,21 @@
+---
+import { getMailHref, getWhatsAppHref, siteConfig } from "@/lib/site";
+---
+
+<div class="grid gap-5 md:grid-cols-3" data-stagger>
+  <a class="card-surface p-6" href={`tel:${siteConfig.phone}`} data-reveal="fade-up">
+    <p class="text-sm font-black uppercase tracking-[0.16em] text-accent">Phone</p>
+    <h2 class="mt-3 text-xl font-black text-text-primary">{siteConfig.phoneDisplay}</h2>
+    <p class="mt-3 text-sm leading-7 text-text-secondary">Call for school, trust, distance learning, or general enquiries.</p>
+  </a>
+  <a class="card-surface p-6" href={getMailHref()} data-reveal="fade-up">
+    <p class="text-sm font-black uppercase tracking-[0.16em] text-accent">Email</p>
+    <h2 class="mt-3 break-words text-xl font-black text-text-primary">{siteConfig.email}</h2>
+    <p class="mt-3 text-sm leading-7 text-text-secondary">Send details by email for a clear follow-up.</p>
+  </a>
+  <a class="card-surface p-6" href={getWhatsAppHref()} target="_blank" rel="noreferrer" data-reveal="fade-up">
+    <p class="text-sm font-black uppercase tracking-[0.16em] text-accent">WhatsApp</p>
+    <h2 class="mt-3 text-xl font-black text-text-primary">Quick guidance</h2>
+    <p class="mt-3 text-sm leading-7 text-text-secondary">Open WhatsApp with a ready enquiry message.</p>
+  </a>
+</div>

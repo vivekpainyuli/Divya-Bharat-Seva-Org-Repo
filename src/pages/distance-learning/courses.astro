@@ -1,0 +1,45 @@
+---
+import CourseCard from "@/components/cards/CourseCard.astro";
+import CTASection from "@/components/sections/CTASection.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import SectionIntro from "@/components/ui/SectionIntro.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { mediaAssets } from "@/lib/assets";
+import { complianceNotes, distanceCourseCategories, pageCtas } from "@/lib/content";
+---
+
+<MainLayout title="Distance Learning Courses" description="Distance learning course categories and safe guidance wording.">
+  <PageHero
+    eyebrow="Courses"
+    title="Distance learning course categories"
+    description="Explore open schooling, undergraduate, postgraduate, teacher training, skill, diploma, and career-oriented options."
+    image={mediaAssets.distanceAward}
+  />
+
+  <section class="section-shell section-padding">
+    <SectionIntro
+      eyebrow="Programs"
+      title="Grouped course listings"
+      description="Course availability depends on eligibility. Students can contact the team for admission support and recognized program guidance."
+    />
+    <div class="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3" data-stagger>
+      {distanceCourseCategories.map((category) => <CourseCard title={category.title} courses={category.courses} />)}
+    </div>
+  </section>
+
+  <section class="section-band">
+    <div class="section-shell section-padding">
+      <SectionIntro eyebrow="Compliance" title="Safe wording for education guidance" description="These statements remain visible and clear for a compliant, trust-building page." />
+      <div class="mt-10 grid gap-5 md:grid-cols-3" data-stagger>
+        {complianceNotes.map((note) => (
+          <article class="card-surface p-6" data-reveal="fade-up">
+            <h2 class="text-lg font-black text-text-primary">{note}</h2>
+            <p class="mt-3 text-sm leading-7 text-text-secondary">Admission and course availability are guided by eligibility, documents, and the applicable learning pathway.</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTASection title={pageCtas.distance.title} description={pageCtas.distance.description} />
+</MainLayout>

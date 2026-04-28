@@ -1,0 +1,48 @@
+---
+import FacilityCard from "@/components/cards/FacilityCard.astro";
+import EnquiryForm from "@/components/forms/EnquiryForm.astro";
+import VideoCard from "@/components/media/VideoCard.astro";
+import CTASection from "@/components/sections/CTASection.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import SectionIntro from "@/components/ui/SectionIntro.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { mediaAssets } from "@/lib/assets";
+import { pageCtas, schoolFacilities, schoolTagline } from "@/lib/content";
+import { schoolClassOptions } from "@/lib/forms";
+---
+
+<MainLayout title="School" description="Adarsh Junior High School overview, admissions, facilities, and gallery.">
+  <PageHero
+    eyebrow="Adarsh Junior High School"
+    title={schoolTagline}
+    description="A school-focused section for parents to understand learning values, activities, admission paths, and contact details."
+    video={mediaAssets.resultVideo}
+  />
+
+  <section class="section-shell section-padding">
+    <SectionIntro
+      eyebrow="School overview"
+      title="Learning with discipline, values, and parent connection"
+      description="Adarsh Junior High School focuses on education from Nursery to Class 10, discipline, moral values, confidence building, and overall personality development."
+    />
+    <div class="mt-10 grid gap-6 lg:grid-cols-[1fr_0.72fr]">
+      <div class="grid gap-6 sm:grid-cols-2" data-stagger>
+        {schoolFacilities.map((facility) => <FacilityCard title={facility.title} description={facility.description} image={facility.image} />)}
+      </div>
+      <VideoCard title="School Result Day" description="Inline muted highlight video with full view available on tap." />
+    </div>
+  </section>
+
+  <section class="section-band">
+    <div class="section-shell section-padding grid gap-10 lg:grid-cols-[0.8fr_1fr]">
+      <SectionIntro
+        eyebrow="Admission"
+        title="Admission enquiry made simple"
+        description="Parents can share basic details and continue the conversation through WhatsApp, phone, or email."
+      />
+      <EnquiryForm context="School admission enquiry" options={schoolClassOptions} />
+    </div>
+  </section>
+
+  <CTASection title={pageCtas.school.title} description={pageCtas.school.description} />
+</MainLayout>

@@ -1,0 +1,37 @@
+---
+import GalleryGrid from "@/components/gallery/GalleryGrid.astro";
+import VideoCard from "@/components/media/VideoCard.astro";
+import CTASection from "@/components/sections/CTASection.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import SectionIntro from "@/components/ui/SectionIntro.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { mediaAssets, schoolGallery } from "@/lib/assets";
+import { pageCtas } from "@/lib/content";
+---
+
+<MainLayout title="School Gallery" description="School gallery images and result-day video.">
+  <PageHero
+    eyebrow="School Gallery"
+    title="Events, activities, and student moments"
+    description="Images open in a lightweight modal and load lazily for performance."
+    image={mediaAssets.kidsDance}
+  />
+
+  <section class="section-shell section-padding">
+    <SectionIntro eyebrow="Video" title="Result day highlight" description="The vertical video plays muted in view and opens with controls when selected." />
+    <div class="mt-10 max-w-md">
+      <VideoCard />
+    </div>
+  </section>
+
+  <section class="section-band">
+    <div class="section-shell section-padding">
+      <SectionIntro eyebrow="Gallery" title="School image gallery" description="Filter by school, events, and recognition." />
+      <div class="mt-10">
+        <GalleryGrid items={schoolGallery} filters={[{ label: "All", value: "all" }, { label: "School", value: "school" }, { label: "Events", value: "events" }, { label: "Recognition", value: "recognition" }]} />
+      </div>
+    </div>
+  </section>
+
+  <CTASection title={pageCtas.school.title} description={pageCtas.school.description} />
+</MainLayout>

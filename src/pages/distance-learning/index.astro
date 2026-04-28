@@ -1,0 +1,82 @@
+---
+import CourseCard from "@/components/cards/CourseCard.astro";
+import EnquiryForm from "@/components/forms/EnquiryForm.astro";
+import AutoMarquee from "@/components/motion/AutoMarquee.astro";
+import CTASection from "@/components/sections/CTASection.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import SectionIntro from "@/components/ui/SectionIntro.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { mediaAssets } from "@/lib/assets";
+import { admissionProcess, distanceCourseCategories, distanceOverview, distanceTaglines, pageCtas, supportServices } from "@/lib/content";
+---
+
+<MainLayout title="Distance Learning" description="Distance learning and admission guidance services since 2018.">
+  <PageHero
+    eyebrow="Distance Learning"
+    title="Study Anywhere, Succeed Everywhere"
+    description={distanceOverview}
+    image={mediaAssets.distanceAward}
+  />
+
+  <section class="border-y border-border-card bg-white py-5">
+    <AutoMarquee items={distanceCourseCategories.map((category) => category.title)} ariaLabel="Distance learning course categories" />
+  </section>
+
+  <section class="section-shell section-padding grid gap-10 lg:grid-cols-[0.8fr_1fr]">
+    <SectionIntro
+      eyebrow="Guidance"
+      title="Flexible learning support for students and working professionals"
+      description="We help learners choose suitable courses, understand eligibility, and complete the admission process smoothly."
+    />
+    <div class="grid gap-4 sm:grid-cols-3" data-stagger>
+      {distanceTaglines.map((line) => (
+        <article class="card-surface p-5" data-reveal="fade-up">
+          <h2 class="text-lg font-black text-text-primary">{line}</h2>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-band">
+    <div class="section-shell section-padding">
+      <SectionIntro eyebrow="Courses" title="Program categories" description="Course availability depends on eligibility. No university names or placement guarantees are used." />
+      <div class="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4" data-stagger>
+        {distanceCourseCategories.slice(0, 4).map((category) => <CourseCard title={category.title} courses={category.courses} />)}
+      </div>
+      <div class="mt-8">
+        <a class="button-secondary" href="/distance-learning/courses/">View all course categories</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-shell section-padding">
+    <SectionIntro eyebrow="Student support" title="Support from enquiry to process guidance" description="The focus is clear guidance, documentation support, and continued help during the admission process." />
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+      {supportServices.map((service) => (
+        <article class="card-surface p-5" data-reveal="fade-up">
+          <h2 class="text-lg font-black text-text-primary">{service}</h2>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-band">
+    <div class="section-shell section-padding grid gap-10 lg:grid-cols-[0.82fr_1fr]">
+      <SectionIntro eyebrow="Admission process" title="Five simple steps" description="The admission guidance path stays simple and transparent." />
+      <div class="grid gap-4" data-stagger>
+        {admissionProcess.map((step, index) => (
+          <article class="card-surface flex gap-4 p-5" data-reveal="slide-left">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-50 text-sm font-black text-accent">{index + 1}</span>
+            <p class="text-sm font-bold leading-7 text-text-secondary">{step}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-shell section-padding">
+    <EnquiryForm context="Distance learning enquiry" />
+  </section>
+
+  <CTASection title={pageCtas.distance.title} description={pageCtas.distance.description} />
+</MainLayout>

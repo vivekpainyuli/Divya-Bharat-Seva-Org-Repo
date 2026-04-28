@@ -1,0 +1,79 @@
+---
+import EnquiryForm from "@/components/forms/EnquiryForm.astro";
+import ContactInfoBlock from "@/components/sections/ContactInfoBlock.astro";
+import SectionIntro from "@/components/ui/SectionIntro.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { getWhatsAppHref, siteConfig } from "@/lib/site";
+---
+
+<MainLayout title="Contact" description="Contact Divya Bharat Seva by phone, WhatsApp, email, or office location.">
+  <section class="bg-navy-950 text-white">
+    <div class="section-shell grid gap-10 py-16 lg:grid-cols-[1fr_0.78fr] lg:items-center lg:py-24">
+      <div data-reveal="fade-up">
+        <p class="text-sm font-black uppercase tracking-[0.18em] text-accent-soft">Contact</p>
+        <h1 class="mt-4 max-w-4xl text-4xl font-black tracking-normal sm:text-5xl lg:text-6xl">Contact Divya Bharat Seva</h1>
+        <p class="mt-6 max-w-2xl text-lg leading-8 text-text-inverse-secondary">
+          Reach out for trust initiatives, school admission, distance learning guidance, or general enquiries.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="button-primary" href={getWhatsAppHref()} target="_blank" rel="noreferrer">Chat on WhatsApp</a>
+          <a class="dark-button-secondary" href={`tel:${siteConfig.phone}`}>Call now</a>
+        </div>
+      </div>
+
+      <div class="contact-visual-card" data-reveal="scale-in">
+        <div class="contact-visual-card__icon">Call</div>
+        <div>
+          <p class="text-sm font-black uppercase tracking-[0.18em] text-accent-soft">Quick response</p>
+          <h2 class="mt-3 text-2xl font-black text-white">Phone, WhatsApp, email, and office visit</h2>
+          <div class="mt-6 grid gap-3">
+            <a class="contact-visual-card__row" href={`tel:${siteConfig.phone}`}>{siteConfig.phoneDisplay}</a>
+            <a class="contact-visual-card__row" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+            <a class="contact-visual-card__row" href={siteConfig.mapHref} target="_blank" rel="noreferrer">Open office location</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-shell section-padding">
+    <SectionIntro eyebrow="Direct contact" title="Choose the easiest way to reach us" description="Public phone, email, address, and map link are shown for quick action." />
+    <div class="mt-10">
+      <ContactInfoBlock />
+    </div>
+  </section>
+
+  <section class="section-band">
+    <div class="section-shell section-padding grid gap-10 lg:grid-cols-[0.85fr_1fr]">
+      <div data-reveal="slide-right">
+        <p class="text-sm font-black uppercase tracking-[0.18em] text-accent">Office location</p>
+        <h2 class="mt-3 text-3xl font-black text-text-primary">Near Pathri Railway Station, Ambuwala</h2>
+        <p class="mt-4 text-base leading-8 text-text-secondary">{siteConfig.address}</p>
+        <a class="button-secondary mt-6" href={siteConfig.mapHref} target="_blank" rel="noreferrer">Open Google Maps</a>
+      </div>
+      <EnquiryForm context="Contact page enquiry" />
+    </div>
+  </section>
+
+  {
+    siteConfig.mapEmbedUrl && (
+      <section class="section-shell section-padding">
+        <SectionIntro eyebrow="Map" title="Office location map" description="Find the Divya Bharat Seva office location directly on the map." />
+        <div class="mt-10" data-reveal="fade-up">
+          <div class="map-embed-card">
+            <iframe
+              src={siteConfig.mapEmbedUrl}
+              width="100%"
+              height="420"
+              style="border:0;"
+              allowfullscreen
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Divya Bharat Seva office location map"
+            />
+          </div>
+        </div>
+      </section>
+    )
+  }
+</MainLayout>

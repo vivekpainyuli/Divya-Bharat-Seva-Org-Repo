@@ -1,0 +1,52 @@
+---
+import FeatureCard from "@/components/cards/FeatureCard.astro";
+import CTASection from "@/components/sections/CTASection.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import SectionIntro from "@/components/ui/SectionIntro.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { mediaAssets } from "@/lib/assets";
+import { pageCtas, trustActivities, trustPillars } from "@/lib/content";
+---
+
+<MainLayout title="Trust" description="Divya Bharat Seva Trust works for education support, legal awareness, and social service.">
+  <PageHero
+    eyebrow="Trust"
+    title="Divya Bharat Seva Trust"
+    description="A social service and education-focused trust guided by the values of justice, education, and empowerment."
+    image={mediaAssets.trustFeature}
+    imagePosition="center top"
+  />
+
+  <section class="section-shell section-padding">
+    <SectionIntro
+      eyebrow="Foundation"
+      title="A trust built around practical community support"
+      description="Divya Bharat Seva Trust works through education support, legal awareness, and community service to help people move toward confidence and self-reliance."
+    />
+    <div class="mt-10 grid gap-6 md:grid-cols-3" data-stagger>
+      {
+        trustPillars.map((pillar) => (
+          <article class="card-surface p-6" data-reveal="fade-up">
+            <h2 class="text-xl font-black text-text-primary">{pillar.title}</h2>
+            <p class="mt-4 text-sm leading-7 text-text-secondary">{pillar.description}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section-band">
+    <div class="section-shell section-padding">
+      <SectionIntro
+        eyebrow="Activities"
+        title="Trust activity areas"
+        description="The Trust brings together social initiatives, education guidance, and awareness work for families, learners, and the wider community."
+      />
+      <div class="mt-10 grid gap-6 lg:grid-cols-3" data-stagger>
+        {trustActivities.map((activity) => <FeatureCard title={activity.title} description={activity.description} image={activity.image} />)}
+      </div>
+    </div>
+  </section>
+
+  <CTASection title={pageCtas.trust.title} description={pageCtas.trust.description} />
+</MainLayout>

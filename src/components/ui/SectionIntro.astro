@@ -1,0 +1,23 @@
+---
+type Props = {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  align?: "left" | "center";
+  dark?: boolean;
+};
+
+const { eyebrow, title, description, align = "left", dark = false } = Astro.props;
+---
+
+<div class:list={["max-w-3xl", align === "center" && "mx-auto text-center"]} data-reveal="fade-up">
+  {eyebrow && <p class:list={["text-sm font-black uppercase tracking-[0.18em]", dark ? "text-accent-soft" : "text-accent"]}>{eyebrow}</p>}
+  <h2 class:list={["mt-3 text-3xl font-black tracking-normal sm:text-4xl", dark ? "text-white" : "text-text-primary"]}>{title}</h2>
+  {
+    description && (
+      <p class:list={["mt-4 text-base leading-8", dark ? "text-text-inverse-secondary" : "text-text-secondary"]}>
+        {description}
+      </p>
+    )
+  }
+</div>

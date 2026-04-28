@@ -1,0 +1,67 @@
+---
+import MainLayout from "@/layouts/MainLayout.astro";
+import { siteConfig } from "@/lib/site";
+
+const currentYear = new Date().getFullYear();
+---
+
+<MainLayout title="Privacy Policy" description="Privacy Policy for Divya Bharat Seva Org.">
+  <section class="bg-navy-950 text-white">
+    <div class="section-shell py-16 lg:py-24">
+      <p class="text-sm font-black uppercase tracking-[0.18em] text-accent-soft">Privacy Policy</p>
+      <h1 class="mt-4 max-w-4xl text-4xl font-black tracking-normal sm:text-5xl">Privacy Policy</h1>
+      <p class="mt-6 max-w-3xl text-lg leading-8 text-text-inverse-secondary">
+        This policy explains how Divya Bharat Seva Org and Divya Bharat Seva Trust handle enquiry information shared
+        through this website.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-shell section-padding">
+    <div class="mx-auto max-w-4xl rounded-card border border-border-card bg-white p-6 shadow-card sm:p-10" data-reveal="fade-up">
+      <p class="text-sm font-bold text-text-muted">Last updated: {currentYear}</p>
+
+      <div class="mt-8 grid gap-8 text-base leading-8 text-text-secondary">
+        <section>
+          <h2 class="text-2xl font-black text-text-primary">Information We Collect</h2>
+          <p class="mt-3">
+            When you submit an enquiry form, we may collect your name, phone number, email address, class or course
+            interest, and the message or query you share with us.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-black text-text-primary">How We Use Information</h2>
+          <p class="mt-3">
+            We use enquiry information to respond to your questions, provide admission or course guidance, and communicate
+            with you about Trust, School, or Distance Learning support.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-black text-text-primary">Data Sharing</h2>
+          <p class="mt-3">
+            We do not sell your personal information to third parties. Your information may be used internally by the
+            Divya Bharat Seva team for school, trust, distance-learning, and enquiry support.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-black text-text-primary">Cookies And Analytics</h2>
+          <p class="mt-3">
+            Basic website performance or analytics tools may be used if enabled. These tools help us understand website
+            usage and improve the visitor experience.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-black text-text-primary">Contact</h2>
+          <p class="mt-3">
+            For privacy-related questions, contact us at <a class="font-bold text-accent" href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+            {" "}or call <a class="font-bold text-accent" href={`tel:${siteConfig.phone}`}>{siteConfig.phoneDisplay}</a>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </section>
+</MainLayout>

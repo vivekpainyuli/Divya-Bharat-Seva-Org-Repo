@@ -1,0 +1,55 @@
+---
+import CTASection from "@/components/sections/CTASection.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import SectionIntro from "@/components/ui/SectionIntro.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { mediaAssets } from "@/lib/assets";
+import { pageCtas } from "@/lib/content";
+---
+
+<MainLayout title="School Academics" description="Academic support and learning structure for Adarsh Junior High School.">
+  <PageHero
+    eyebrow="Academics"
+    title="Academic learning from Nursery to Class 10"
+    description="The school focuses on core academic subjects, disciplined study habits, moral education, and personality development."
+    image={mediaAssets.schoolAward}
+  />
+
+  <section class="section-shell section-padding">
+    <SectionIntro
+      eyebrow="Learning approach"
+      title="A clear structure for academic growth"
+      description="Students receive classroom guidance, study support, and encouragement for academic and personal confidence."
+    />
+    <div class="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-4" data-stagger>
+      {[
+        {
+          title: "Classes Offered",
+          description: "Our school provides education from Nursery to Class 10.",
+        },
+        {
+          title: "Curriculum Summary",
+          description:
+            "The school focuses on core academic subjects including Hindi, English, Mathematics, Science, and Social Science. The curriculum is supported by computer education, moral education, and general knowledge to help students grow academically and personally.",
+        },
+        {
+          title: "Academic Support",
+          description:
+            "Students receive support through experienced teachers, regular classroom guidance, study materials, disciplined learning practices, and a positive environment that encourages confidence and improvement.",
+        },
+        {
+          title: "Co-curricular Activities",
+          description:
+            "The school encourages students to participate in sports, cultural activities, moral value sessions, art activities, public speaking, and other personality development activities for overall growth.",
+        },
+      ].map((item) => (
+        <article class="card-surface p-6" data-reveal="fade-up">
+          <h2 class="text-xl font-black text-text-primary">{item.title}</h2>
+          <p class="mt-3 text-sm leading-7 text-text-secondary">{item.description}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CTASection title={pageCtas.school.title} description={pageCtas.school.description} />
+</MainLayout>

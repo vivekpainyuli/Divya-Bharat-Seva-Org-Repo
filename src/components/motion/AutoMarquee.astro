@@ -1,0 +1,34 @@
+---
+type Props = {
+  items: string[];
+  ariaLabel: string;
+  tone?: "light" | "dark";
+};
+
+const { items, ariaLabel, tone = "light" } = Astro.props;
+const allItems = [...items, ...items];
+const chipStyles = [
+  "border-orange-200 bg-gradient-to-r from-orange-50 to-white text-text-primary shadow-[0_10px_26px_rgba(255,138,61,0.12)] hover:border-accent",
+  "border-blue-100 bg-gradient-to-r from-white to-blue-50 text-text-primary shadow-[0_10px_26px_rgba(11,30,60,0.08)] hover:border-navy-900/30",
+  "border-emerald-100 bg-gradient-to-r from-emerald-50 to-white text-text-primary shadow-[0_10px_26px_rgba(22,163,74,0.1)] hover:border-emerald-400",
+  "border-amber-100 bg-gradient-to-r from-amber-50 to-white text-text-primary shadow-[0_10px_26px_rgba(245,158,11,0.1)] hover:border-amber-400",
+];
+---
+
+<div class="auto-marquee" aria-label={ariaLabel}>
+  <div class="auto-marquee__track">
+    {
+      allItems.map((item, index) => (
+        <div
+          class:list={[
+            "auto-marquee__item rounded-card border px-4 py-3 text-center text-sm font-black",
+            tone === "dark" ? "border-white/10 bg-white/5 text-white shadow-[0_10px_26px_rgba(255,255,255,0.06)] hover:border-accent" : chipStyles[index % chipStyles.length],
+          ]}
+          aria-hidden={index >= items.length ? "true" : undefined}
+        >
+          {item}
+        </div>
+      ))
+    }
+  </div>
+</div>

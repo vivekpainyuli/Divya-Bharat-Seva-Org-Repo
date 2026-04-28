@@ -1,0 +1,55 @@
+---
+import PortalCards from "@/components/cards/PortalCards.astro";
+import IntroLogoOverlay from "@/components/home/IntroLogoOverlay.astro";
+import AutoMarquee from "@/components/motion/AutoMarquee.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { mediaAssets } from "@/lib/assets";
+import { marqueeHighlights } from "@/lib/content";
+import { siteConfig } from "@/lib/site";
+---
+
+<MainLayout
+  title="Home"
+  description="Divya Bharat Seva Org landing page for Trust, School, and Distance Learning."
+  showHeader={false}
+  showFooter={false}
+>
+  <IntroLogoOverlay />
+
+  <section class="landing-hero bg-navy-950 text-white">
+    <div class="section-shell grid min-h-screen gap-10 py-10 lg:grid-cols-[0.84fr_1fr] lg:items-center lg:py-12">
+      <div data-reveal="clip-reveal">
+        <div class="landing-founder-frame media-frame mx-auto aspect-[3/4] max-h-[78vh] max-w-md border border-white/10">
+          <img
+            src={mediaAssets.founder.src}
+            alt={mediaAssets.founder.alt}
+            width={mediaAssets.founder.width}
+            height={mediaAssets.founder.height}
+            loading="eager"
+          />
+        </div>
+      </div>
+
+      <div>
+        <div data-reveal="fade-up">
+          <p class="text-sm font-black uppercase tracking-[0.18em] text-accent-soft">{siteConfig.tagline}</p>
+          <h1 class="mt-4 text-4xl font-black tracking-normal sm:text-5xl lg:text-6xl">
+            Divya Bharat Seva Org
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg leading-8 text-text-inverse-secondary">
+            Choose the right wing to continue: Trust initiatives, Adarsh Junior High School, or Distance Learning
+            guidance.
+          </p>
+        </div>
+
+        <div class="mt-8">
+          <PortalCards />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="landing-marquee border-y border-border-card bg-white py-6">
+    <AutoMarquee items={marqueeHighlights} ariaLabel="Education and service highlights" />
+  </section>
+</MainLayout>

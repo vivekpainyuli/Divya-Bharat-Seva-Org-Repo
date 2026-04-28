@@ -1,0 +1,45 @@
+---
+import EnquiryForm from "@/components/forms/EnquiryForm.astro";
+import ContactInfoBlock from "@/components/sections/ContactInfoBlock.astro";
+import CTASection from "@/components/sections/CTASection.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import SectionIntro from "@/components/ui/SectionIntro.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { mediaAssets } from "@/lib/assets";
+import { admissionProcess, pageCtas } from "@/lib/content";
+---
+
+<MainLayout title="Distance Learning Enquiry" description="Distance learning enquiry form and admission guidance process.">
+  <PageHero
+    eyebrow="Enquiry"
+    title="Get Course Guidance Today"
+    description="Share your qualification, interest, and contact details so the right learning pathway can be discussed."
+    image={mediaAssets.distanceAward}
+  />
+
+  <section class="section-shell section-padding">
+    <SectionIntro eyebrow="Contact" title="Talk to us for admission guidance" description="Use WhatsApp, phone, email, or the enquiry form." />
+    <div class="mt-10">
+      <ContactInfoBlock />
+    </div>
+  </section>
+
+  <section class="section-band">
+    <div class="section-shell section-padding grid gap-10 lg:grid-cols-[0.78fr_1fr]">
+      <div>
+        <SectionIntro eyebrow="Process" title="How guidance works" description="This keeps the user journey clear before the form." />
+        <div class="mt-8 grid gap-4" data-stagger>
+          {admissionProcess.map((step, index) => (
+            <article class="card-surface flex gap-4 p-5" data-reveal="fade-up">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-50 text-sm font-black text-accent">{index + 1}</span>
+              <p class="text-sm font-bold leading-7 text-text-secondary">{step}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+      <EnquiryForm context="Distance learning enquiry" />
+    </div>
+  </section>
+
+  <CTASection title={pageCtas.distance.title} description={pageCtas.distance.description} />
+</MainLayout>

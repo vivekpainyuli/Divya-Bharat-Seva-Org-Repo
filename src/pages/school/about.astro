@@ -1,0 +1,55 @@
+---
+import FeatureCard from "@/components/cards/FeatureCard.astro";
+import CTASection from "@/components/sections/CTASection.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import SectionIntro from "@/components/ui/SectionIntro.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { mediaAssets } from "@/lib/assets";
+import { pageCtas, schoolManagementAreas, schoolTagline } from "@/lib/content";
+---
+
+<MainLayout title="About School" description="About Adarsh Junior High School, values, and management priorities.">
+  <PageHero
+    eyebrow="About School"
+    title="A school shaped by care, discipline, and values"
+    description={schoolTagline}
+    image={mediaAssets.kidsDance}
+  />
+
+  <section class="section-shell section-padding">
+    <SectionIntro
+      eyebrow="Management focus"
+      title="Eight school management priorities"
+      description="The school balances academics, discipline, student welfare, co-curricular growth, health, resources, and parent-community connection."
+    />
+    <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+      {schoolManagementAreas.map((area) => (
+        <article class="card-surface p-5" data-reveal="fade-up">
+          <h2 class="text-lg font-black text-text-primary">{area}</h2>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section-band">
+    <div class="section-shell section-padding grid gap-6 md:grid-cols-3" data-stagger>
+      <FeatureCard
+        title="Teaching Philosophy"
+        description="Our school follows a balanced teaching approach that combines modern learning methods with traditional values. We focus on conceptual understanding, discipline, moral education, confidence building, and overall personality development so that students are prepared for future challenges."
+        image={mediaAssets.schoolWelcome}
+      />
+      <FeatureCard
+        title="Principal Message"
+        description="Dear Parents and Students, our goal is not only to educate children but to shape them into strong, responsible, and value-driven individuals. Our school continuously works towards identifying and nurturing the unique potential of every student. We emphasize both modern education and moral values so that our students not only succeed in life but also become good human beings. Thank you for your trust and support."
+        image={mediaAssets.schoolAward}
+      />
+      <FeatureCard
+        title="School History"
+        description="Adarsh Junior High School, managed by Divya Bharat Seva Trust, has been functioning since 2014. The school is dedicated to providing quality education along with discipline, values, confidence, and leadership development. Since its beginning, the school has worked towards creating a positive and supportive learning environment for students."
+        image={mediaAssets.kidsDance}
+      />
+    </div>
+  </section>
+
+  <CTASection title={pageCtas.school.title} description={pageCtas.school.description} />
+</MainLayout>

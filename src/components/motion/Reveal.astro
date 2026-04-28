@@ -1,0 +1,15 @@
+---
+interface Props {
+  as?: keyof HTMLElementTagNameMap;
+  variant?: "fade-up" | "slide-left" | "slide-right" | "scale-in" | "clip-reveal";
+  delay?: number;
+  class?: string;
+}
+
+const { as = "div", variant = "fade-up", delay = 0, class: className = "" } = Astro.props as Props;
+const Tag = as;
+---
+
+<Tag data-reveal={variant} style={`--reveal-delay: ${delay}ms`} class={className}>
+  <slot />
+</Tag>

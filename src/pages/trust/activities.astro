@@ -1,0 +1,27 @@
+---
+import FeatureCard from "@/components/cards/FeatureCard.astro";
+import CTASection from "@/components/sections/CTASection.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import SectionIntro from "@/components/ui/SectionIntro.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { mediaAssets } from "@/lib/assets";
+import { pageCtas, trustActivities } from "@/lib/content";
+---
+
+<MainLayout title="Trust Activities" description="Trust initiative areas for Divya Bharat Seva Trust.">
+  <PageHero
+    eyebrow="Activities"
+    title="Trust initiatives and community work"
+    description="A dedicated space for education support, legal awareness, and community service updates."
+    image={mediaAssets.trustFeature}
+  />
+
+  <section class="section-shell section-padding">
+    <SectionIntro eyebrow="Initiatives" title="Current activity areas" description="Trust activities focus on practical guidance, education support, legal awareness, and community service." />
+    <div class="mt-10 grid gap-6 lg:grid-cols-3" data-stagger>
+      {trustActivities.map((activity) => <FeatureCard title={activity.title} description={activity.description} image={activity.image} />)}
+    </div>
+  </section>
+
+  <CTASection title={pageCtas.trust.title} description={pageCtas.trust.description} />
+</MainLayout>

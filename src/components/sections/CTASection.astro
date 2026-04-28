@@ -1,0 +1,28 @@
+---
+import { getWhatsAppHref, siteConfig } from "@/lib/site";
+
+type Props = {
+  title: string;
+  description: string;
+  ctaHref?: string;
+  ctaLabel?: string;
+};
+
+const { title, description, ctaHref = getWhatsAppHref(), ctaLabel = "Talk on WhatsApp" } = Astro.props;
+---
+
+<section class="bg-navy-950 text-white">
+  <div class="section-shell py-14">
+    <div class="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center" data-reveal="fade-up">
+      <div>
+        <p class="text-sm font-black uppercase tracking-[0.18em] text-accent-soft">{siteConfig.tagline}</p>
+        <h2 class="mt-3 text-3xl font-black sm:text-4xl">{title}</h2>
+        <p class="mt-4 max-w-3xl text-base leading-8 text-text-inverse-secondary">{description}</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a class="button-primary" href={ctaHref} target={ctaHref.startsWith("http") ? "_blank" : undefined} rel={ctaHref.startsWith("http") ? "noreferrer" : undefined}>{ctaLabel}</a>
+        <a class="dark-button-secondary" href="/contact/">Contact</a>
+      </div>
+    </div>
+  </div>
+</section>

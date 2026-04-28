@@ -1,0 +1,60 @@
+---
+import Footer from "@/components/common/Footer.astro";
+import FloatingContactButtons from "@/components/common/FloatingContactButtons.astro";
+import Header from "@/components/common/Header.astro";
+import GalleryLightbox from "@/components/gallery/GalleryLightbox.astro";
+import { logoAssets } from "@/lib/assets";
+import { pageDescription, pageTitle } from "@/lib/seo";
+import { siteConfig } from "@/lib/site";
+import "@/styles/global.css";
+
+type Props = {
+  title?: string;
+  description?: string;
+  showHeader?: boolean;
+  showFooter?: boolean;
+};
+
+const { title, description, showHeader = true, showFooter = true } = Astro.props;
+const metaTitle = pageTitle(title);
+const metaDescription = pageDescription(description);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{metaTitle}</title>
+    <meta name="description" content={metaDescription} />
+    <meta name="theme-color" content="#0B1E3C" />
+    <link rel="icon" type="image/png" sizes="32x32" href={logoAssets.favicon32} />
+    <link rel="icon" type="image/png" sizes="48x48" href={logoAssets.favicon48} />
+    <link rel="apple-touch-icon" href={logoAssets.appleTouch} />
+    <meta property="og:title" content={metaTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={logoAssets.social} />
+    <meta property="og:site_name" content={siteConfig.name} />
+  </head>
+  <body>
+    <a
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-card focus:bg-white focus:px-4 focus:py-3 focus:text-sm focus:font-bold focus:text-text-primary"
+      href="#main-content"
+    >
+      Skip to content
+    </a>
+    {showHeader && <Header />}
+    <main id="main-content">
+      <slot />
+    </main>
+    {showFooter && <Footer />}
+    <FloatingContactButtons />
+    <GalleryLightbox />
+    <script src="../scripts/reveal.ts"></script>
+    <script src="../scripts/video.ts"></script>
+    <script src="../scripts/lightbox.ts"></script>
+    <script src="../scripts/gallery.ts"></script>
+    <script src="../scripts/forms.ts"></script>
+  </body>
+</html>

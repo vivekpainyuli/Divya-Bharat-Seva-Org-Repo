@@ -1,0 +1,57 @@
+---
+import type { GalleryCategory, ImageAsset } from "@/lib/assets";
+
+type Props = {
+  items: ImageAsset[];
+  filters?: { label: string; value: "all" | GalleryCategory }[];
+};
+
+const { items, filters = [] } = Astro.props;
+---
+
+<div data-gallery>
+  {
+    filters.length > 0 && (
+      <div class="mb-8 flex flex-wrap gap-3" data-reveal="fade-up">
+        {filters.map((filter, index) => (
+          <button
+            class:list={[
+              "rounded-full border px-4 py-2 text-sm font-black transition",
+              index === 0
+                ? "border-accent bg-accent text-white"
+                : "border-border-card bg-white text-text-secondary hover:border-accent hover:text-accent",
+            ]}
+            type="button"
+            data-gallery-filter={filter.value}
+            aria-pressed={index === 0 ? "true" : "false"}
+          >
+            {filter.label}
+          </button>
+        ))}
+      </div>
+    )
+  }
+
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+    {
+      items.map((item) => (
+        <button
+          class="card-surface group overflow-hidden text-left"
+          type="button"
+          data-gallery-item
+          data-gallery-category={item.category}
+          data-lightbox-src={item.src}
+          data-lightbox-alt={item.alt}
+          data-lightbox-title={item.title}
+          aria-label={`Open image: ${item.title}`}
+          data-reveal="fade-up"
+        >
+          <div class="media-frame  rounded-none">
+            <img src={item.src} alt={item.alt} width={item.width} height={item.height} loading="lazy" />
+          </div>
+          <span class="block p-4 text-sm font-black text-text-primary">{item.title}</span>
+        </button>
+      ))
+    }
+  </div>
+</div>

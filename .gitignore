@@ -1,0 +1,63 @@
+# Local planning and documentation files (keep locally, don't commit)
+.github/copilot-instructions.md
+B2O_ANALYSIS_AND_RECOMMENDATIONS.md
+B2O_PATTERN_IMPLEMENTATION_GUIDE.md
+CONTENT_AUDIT.md
+CONTENT_COLLECTION_CHECKLIST.md
+ENHANCEMENT_SUMMARY.md
+QUICK_START_GUIDE.md
+ANIMATION_AND_INTERACTION_GUIDE.md
+DESIGN_THEME.md
+DISTANCE_LEARNING_CONTENT.md
+IMAGE_ASSET_REGISTRY.md
+MASTER_CONTEXT_INDEX.md
+MASTER_IMPLEMENTATION_GUIDE.md
+PRIVATE_PERSONAL_CONTEXT.md
+divya_bharat_seva_org_vscode_agent_prompt.md
+divya_bharat_seva_org_website_plan.md
+divya_bharat_seva_org_website_plan.pdf
+Simplified Website Modernization Strategy.md
+Simplified Website Modernization Strategy.pdf
+
+# Local source asset files (optimized public assets are committed instead)
+img/
+Arun-Bhardwaj-Founder.jpg
+logo.jpg
+
+# Temporary clone directory
+temp-clone/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE files
+.vscode/
+.idea/
+*.code-workspace
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+.astro/
+.vercel/
+.next/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

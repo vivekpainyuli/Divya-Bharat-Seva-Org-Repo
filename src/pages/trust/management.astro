@@ -1,0 +1,63 @@
+---
+import EnquiryForm from "@/components/forms/EnquiryForm.astro";
+import CTASection from "@/components/sections/CTASection.astro";
+import PageHero from "@/components/ui/PageHero.astro";
+import SectionIntro from "@/components/ui/SectionIntro.astro";
+import MainLayout from "@/layouts/MainLayout.astro";
+import { mediaAssets } from "@/lib/assets";
+import { pageCtas } from "@/lib/content";
+import { siteConfig } from "@/lib/site";
+---
+
+<MainLayout title="Trust Management" description="Management and founder context for Divya Bharat Seva Trust.">
+  <PageHero
+    eyebrow="Management"
+    title="Leadership and trustee information"
+    description="The organization is guided by Advocate Arun Bhardwaj's work in education, legal awareness, and social service."
+    image={mediaAssets.trustFeature}
+    imagePosition="center top"
+  />
+
+  <section class="section-shell section-padding grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+    <SectionIntro
+      eyebrow="Founder"
+      title={siteConfig.founder}
+      description="Legal professional, educationist, social reformer, founder of Divya Bharat Seva Trust, and founder-manager of Adarsh Junior High School."
+    />
+    <div class="card-surface p-6" data-reveal="slide-left">
+      <h2 class="text-xl font-black text-text-primary">Founder message</h2>
+      <p class="mt-4 text-sm leading-7 text-text-secondary">
+        Divya Bharat Seva Trust is committed to making education, justice, and opportunity more accessible through
+        practical guidance, community service, and value-driven learning support.
+      </p>
+      <a class="mt-6 inline-flex text-sm font-black text-accent" href="/contact/">Contact the Trust &rarr;</a>
+    </div>
+  </section>
+
+  <section class="section-band">
+    <div class="section-shell section-padding">
+      <SectionIntro
+        eyebrow="Trustees"
+        title="Leadership responsibilities"
+        description="The Trust works through coordinated responsibilities across education support, community initiatives, and public guidance."
+      />
+      <div class="mt-10 grid gap-6 md:grid-cols-3" data-stagger>
+        {["Trust Leadership", "Education Support", "Community Initiatives"].map((role) => (
+          <article class="card-surface p-6" data-reveal="fade-up">
+            <div class="grid h-16 w-16 place-items-center rounded-full bg-orange-50 text-sm font-black text-accent">सेवा</div>
+            <h2 class="mt-5 text-xl font-black text-text-primary">{role}</h2>
+            <p class="mt-3 text-sm leading-7 text-text-secondary">
+              Focused on responsible service, education guidance, and support for students, families, and the community.
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-shell section-padding">
+    <EnquiryForm context="Trust management enquiry" />
+  </section>
+
+  <CTASection title={pageCtas.trust.title} description={pageCtas.trust.description} />
+</MainLayout>

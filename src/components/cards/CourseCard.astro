@@ -1,0 +1,18 @@
+---
+type Props = {
+  title: string;
+  courses: string[];
+};
+
+const { title, courses } = Astro.props;
+---
+
+<article class="card-surface p-6" data-reveal="fade-up">
+  <div class="flex h-11 w-11 items-center justify-center rounded-full bg-orange-50 text-sm font-black text-accent">
+    {courses.length}
+  </div>
+  <h3 class="mt-5 text-xl font-black text-text-primary">{title}</h3>
+  <ul class="mt-4 grid gap-2 text-sm leading-6 text-text-secondary">
+    {courses.map((course) => <li class="flex gap-2"><span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>{course}</li>)}
+  </ul>
+</article>

@@ -1,0 +1,77 @@
+---
+import { courseInterestOptions } from "@/lib/forms";
+import { siteConfig } from "@/lib/site";
+
+type Props = {
+  title?: string;
+  description?: string;
+  context?: string;
+  options?: string[];
+};
+
+const {
+  title = "Send an enquiry",
+  description = "Share your details and we will guide you to the right next step.",
+  context = "Website enquiry",
+  options = courseInterestOptions,
+} = Astro.props;
+---
+
+<form
+  class="card-surface p-6 sm:p-8"
+  data-enquiry-form
+  data-context={context}
+  data-whatsapp={siteConfig.whatsappNumber}
+  data-email={siteConfig.email}
+  novalidate
+>
+  <div>
+    <p class="text-sm font-black uppercase tracking-[0.16em] text-accent">{context}</p>
+    <h2 class="mt-2 text-2xl font-black text-text-primary">{title}</h2>
+    <p class="mt-3 text-sm leading-7 text-text-secondary">{description}</p>
+  </div>
+
+  <div class="mt-6 grid gap-5 md:grid-cols-2">
+    <div>
+      <label class="text-sm font-bold text-text-primary" for={`${context}-name`}>Full Name <span class="text-accent">*</span></label>
+      <input class="form-field" id={`${context}-name`} name="name" type="text" autocomplete="name" required aria-invalid="false" />
+    </div>
+    <div>
+      <label class="text-sm font-bold text-text-primary" for={`${context}-phone`}>Mobile Number <span class="text-accent">*</span></label>
+      <input class="form-field" id={`${context}-phone`} name="phone" type="tel" autocomplete="tel" required aria-invalid="false" />
+    </div>
+    <div>
+      <label class="text-sm font-bold text-text-primary" for={`${context}-email`}>Email ID <span class="text-text-muted">(optional)</span></label>
+      <input class="form-field" id={`${context}-email`} name="email" type="email" autocomplete="email" aria-invalid="false" />
+    </div>
+    <div>
+      <label class="text-sm font-bold text-text-primary" for={`${context}-interest`}>Course / Class Interested In</label>
+      <select class="form-field" id={`${context}-interest`} name="interest">
+        <option value="">Select an option</option>
+        {options.map((option) => <option value={option}>{option}</option>)}
+      </select>
+    </div>
+  </div>
+
+  <div class="mt-5">
+    <label class="text-sm font-bold text-text-primary" for={`${context}-message`}>Message</label>
+    <textarea class="form-field min-h-32 resize-y" id={`${context}-message`} name="message"></textarea>
+  </div>
+
+  <div class="sr-only" aria-hidden="true">
+    <label for={`${context}-website`}>Website</label>
+    <input id={`${context}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <label class="mt-5 flex gap-3 rounded-card border border-border-card bg-surface-50 p-4 text-sm leading-6 text-text-secondary">
+    <input class="mt-1 h-4 w-4 rounded border-border-card text-accent focus:ring-accent" name="consent" type="checkbox" required />
+    <span>I consent to Divya Bharat Seva using my details to respond to this enquiry. <span class="text-accent">*</span></span>
+  </label>
+
+  <div class="mt-6 flex flex-wrap items-center gap-3">
+    <button class="button-primary" type="submit">Prepare enquiry</button>
+    <a class="button-secondary" href={`tel:${siteConfig.phone}`}>Call directly</a>
+  </div>
+
+  <div data-form-status aria-live="polite"></div>
+</form>

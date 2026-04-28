@@ -1,0 +1,54 @@
+---
+import MobileNav from "@/components/common/MobileNav.astro";
+import { logoAssets } from "@/lib/assets";
+import { sectionNavigation, siteConfig } from "@/lib/site";
+
+const currentPath = Astro.url.pathname;
+const sectionItems = currentPath.startsWith("/school/") || currentPath.startsWith("/gallery/")
+  ? sectionNavigation.school
+  : currentPath.startsWith("/trust/")
+    ? sectionNavigation.trust
+    : currentPath.startsWith("/distance-learning/")
+      ? sectionNavigation.distanceLearning
+      : sectionNavigation.simple;
+
+function isActive(href: string) {
+  if (currentPath.startsWith("/gallery/") && href === "/school/gallery/") {
+    return true;
+  }
+
+  if (href === "/") {
+    return currentPath === "/";
+  }
+
+  return currentPath.startsWith(href);
+}
+---
+
+<header class="sticky top-0 z-50 border-b border-border-card/80 bg-white/92 backdrop-blur-xl">
+  <div class="section-shell flex min-h-20 items-center justify-between gap-4">
+    <a class="flex items-center gap-3" href="/" aria-label="Go to homepage">
+      <img src={logoAssets.header} alt="Divya Bharat Seva logo" width="48" height="48" class="h-12 w-12" />
+      <span class="hidden sm:block">
+        <span class="block text-sm font-black leading-tight text-text-primary">{siteConfig.shortName}</span>
+        <span class="block text-xs font-semibold text-text-secondary">{siteConfig.tagline}</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
+      {
+        sectionItems.map((item) => (
+          <a class="nav-link" href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="hidden items-center gap-3 lg:flex">
+      <a class="button-primary rounded-full px-5 py-2.5" href="/">Back to Home</a>
+    </div>
+
+    <MobileNav navItems={sectionItems} currentPath={currentPath} />
+  </div>
+</header>
